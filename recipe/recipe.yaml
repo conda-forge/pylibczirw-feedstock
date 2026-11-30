@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "6.1.0"
+  version: "7.0.0"
 
 package:
   name: pylibczirw
@@ -9,12 +9,12 @@ package:
 
 source:
   url: https://pypi.org/packages/source/p/pylibCZIrw/pylibczirw-${{ version }}.tar.gz
-  sha256: 84df00d0fd7e631fac4f7a6d092de9e46b62f8713a583be939fb5d78af5b0b30
+  sha256: a4f50f2419e2da9fabba5c557ad6c52d01f3301c2729e1fbc8751a43db5f9fa9
   patches:
     - remove_cmake.patch
 
 build:
-  number: 1
+  number: 0
   skip:
     - match(python, ">=3.14")
   script:
