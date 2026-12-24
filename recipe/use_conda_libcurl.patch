@@ -1,10 +1,13 @@
 --- a/setup.py
 +++ b/setup.py
-@@ -256,7 +256,11 @@
-         elif platform.system() == "Darwin":  # macOS
-             new_cmake_args, new_build_args = self._build_extension_macos(cfg, self.debug)
-         else:  # Linux
+@@ -254,9 +254,11 @@
+         if platform.system() == "Windows":
+             new_cmake_args, new_build_args = self._build_extension_windows(cfg, extdir)
+-        elif platform.system() == "Darwin":  # macOS
+-            new_cmake_args, new_build_args = self._build_extension_macos(cfg, self.debug)
+-        else:  # Linux
 -            new_cmake_args, new_build_args = self._build_extension_linux(cfg)
++        else:
 +            new_cmake_args = [
 +                "-DLIBCZI_BUILD_PREFER_EXTERNALPACKAGE_LIBCURL=ON",
 +                "-DCMAKE_BUILD_TYPE=" + cfg,

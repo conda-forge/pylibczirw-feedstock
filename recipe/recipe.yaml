@@ -12,7 +12,7 @@ source:
   sha256: a4f50f2419e2da9fabba5c557ad6c52d01f3301c2729e1fbc8751a43db5f9fa9
   patches:
     - remove_cmake.patch
-    - if: linux
+    - if: unix
       then: use_conda_libcurl.patch
 
 build:
@@ -35,7 +35,7 @@ requirements:
     - setuptools >=42
     - packaging
     - pip
-    - if: linux
+    - if: unix
       then: libcurl
   run:
     - python
