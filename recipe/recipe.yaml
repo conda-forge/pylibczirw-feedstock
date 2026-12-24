@@ -12,11 +12,13 @@ source:
   sha256: a4f50f2419e2da9fabba5c557ad6c52d01f3301c2729e1fbc8751a43db5f9fa9
   patches:
     - remove_cmake.patch
+    - if: unix
+      then: use_conda_libcurl.patch
 
 build:
-  number: 0
+  number: 1
   skip:
-    - match(python, ">=3.14")
+    - match(python, ">=3.15")
   script:
     - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -33,6 +35,8 @@ requirements:
     - setuptools >=42
     - packaging
     - pip
+    - if: unix
+      then: libcurl
   run:
     - python
     - numpy
@@ -43,7 +47,7 @@ requirements:
 tests:
   - python:
       imports:
-        - pylibCZIrw
+        - pylibCZIrw.czi
       pip_check: true
 
 about:
