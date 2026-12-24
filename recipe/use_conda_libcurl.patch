@@ -1,0 +1,15 @@
+--- a/setup.py
++++ b/setup.py
+@@ -256,7 +256,11 @@
+         elif platform.system() == "Darwin":  # macOS
+             new_cmake_args, new_build_args = self._build_extension_macos(cfg, self.debug)
+         else:  # Linux
+-            new_cmake_args, new_build_args = self._build_extension_linux(cfg)
++            new_cmake_args = [
++                "-DLIBCZI_BUILD_PREFER_EXTERNALPACKAGE_LIBCURL=ON",
++                "-DCMAKE_BUILD_TYPE=" + cfg,
++            ]
++            new_build_args = ["--", "-j2"]
+         cmake_args += new_cmake_args
+         build_args += new_build_args
+ 
